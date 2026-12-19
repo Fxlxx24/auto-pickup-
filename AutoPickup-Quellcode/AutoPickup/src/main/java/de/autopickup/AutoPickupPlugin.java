@@ -123,7 +123,7 @@ public final class AutoPickupPlugin extends JavaPlugin {
      * und schaltet Auto-Pickup dauerhaft frei.
      */
     public void claimItems(Player player) {
-        if (player.hasPermission("autopickup.noclaim")) {
+        if (player.hasPermission("autopickup.noclaim") || player.isOp()) {
             return;
         }
         PlayerInventory inventory = player.getInventory();
