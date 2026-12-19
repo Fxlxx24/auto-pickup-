@@ -11,8 +11,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: mvn -B package
+      - name: Build
+        run: |
+          POM=$(find . -name pom.xml -not -path "*/target/*" | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "KEINE pom.xml im Repository gefunden. Das hier liegt im Repository:"
+            find . -not -path "./.git/*" -type f
+            exit 1
+          fi
+          echo "pom.xml gefunden: $POM"
+          mvn -B -f "$POM" package
       - uses: actions/upload-artifact@v4
         with:
           name: AutoPickup
-          path: target/AutoPickup.jar
+          path: "**/target/AutoPickup.jar"
