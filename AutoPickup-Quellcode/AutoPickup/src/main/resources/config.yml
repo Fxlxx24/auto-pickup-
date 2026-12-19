@@ -1,0 +1,58 @@
+# ==========================================================
+#  AutoPickup - Konfiguration
+#  Farbcodes mit & (z.B. &6 = Gold, &l = fett)
+# ==========================================================
+
+# Das Item, das über Shopkeepers verkauft wird. Sobald ein Spieler es bekommt,
+# verschwindet es sofort und Auto-Pickup ist dauerhaft freigeschaltet.
+item:
+  material: NETHER_STAR
+  name: "&6&lAuto-Pickup"
+  glow: true
+  lore:
+    - "&7Wird sofort eingelöst und schaltet"
+    - "&edauerhaft &7Auto-Pickup frei."
+
+pickup:
+  # Abgebaute Blöcke landen direkt im Inventar
+  blocks: true
+  # Drops von getöteten Mobs landen direkt im Inventar
+  mobs: true
+  # Erfahrung (XP) direkt bekommen
+  xp: true
+  # Generator-Drops: Items, die im Umkreis (in Blöcken) auf dem Boden liegen,
+  # werden automatisch ins Inventar gelegt. 0 = aus.
+  # Achtung: Auf Plots mit Fremden nicht zu groß wählen.
+  magnet-radius: 3.0
+  # Wie oft der Umkreis geprüft wird (20 Ticks = 1 Sekunde)
+  magnet-interval-ticks: 10
+
+# In diesen Welten funktioniert Auto-Pickup NICHT
+disabled-worlds: []
+
+# Toggle-Menü (öffnet sich mit /autopickup)
+gui:
+  title: "&6Auto-Pickup"
+  on-name: "&a&lAuto-Pickup: AN"
+  off-name: "&c&lAuto-Pickup: AUS"
+  locked-name: "&c&lNicht freigeschaltet"
+  toggle-lore: "&7Klicke zum Umschalten"
+  locked-lore: "&7Kaufe das Auto-Pickup-Item beim Händler."
+
+# Kurze Meldungen (Actionbar über der Hotbar) und Admin-Texte
+messages:
+  prefix: "&8[&6AutoPickup&8] &r"
+  redeemed: "&aAuto-Pickup dauerhaft freigeschaltet!"
+  already-owned: "&eDu hattest Auto-Pickup schon."
+  toggled-on: "&aAuto-Pickup: AN"
+  toggled-off: "&cAuto-Pickup: AUS"
+  not-owned: "&cAuto-Pickup nicht freigeschaltet."
+  inventory-full: "&cInventar voll!"
+  no-permission: "&cDazu hast du keine Berechtigung."
+  player-not-found: "&cSpieler nicht gefunden."
+  invalid-amount: "&cUngültige Anzahl."
+  given: "&a%amount%x Auto-Pickup-Item an &e%player% &agegeben."
+  granted: "&aAuto-Pickup für &e%player% &afreigeschaltet."
+  revoked: "&cAuto-Pickup für &e%player% &centzogen."
+  reloaded: "&aKonfiguration neu geladen."
+  usage-admin: "&7/autopickup give <Spieler> [Anzahl]\n&7/autopickup grant <Spieler>\n&7/autopickup revoke <Spieler>\n&7/autopickup reload"

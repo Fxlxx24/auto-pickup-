@@ -1,0 +1,26 @@
+name: AutoPickup
+version: 1.1.0
+main: de.autopickup.AutoPickupPlugin
+api-version: '1.21'
+description: Nether Star kaufen (z.B. per Shopkeepers), wird sofort eingelöst und schaltet Auto-Pickup dauerhaft frei
+softdepend: [Shopkeepers]
+
+commands:
+  autopickup:
+    description: Auto-Pickup ein- und ausschalten
+    usage: /<command> [toggle]
+    aliases: [ap, apickup]
+
+permissions:
+  autopickup.use:
+    description: Auto-Pickup nutzen
+    default: true
+  autopickup.free:
+    description: Auto-Pickup ohne Kauf haben (z.B. für Ränge)
+    default: false
+  autopickup.noclaim:
+    description: Das Item wird NICHT automatisch eingelöst (nur zum Einrichten des Shopkeeper-Shops)
+    default: false
+  autopickup.admin:
+    description: give, grant, revoke und reload
+    default: op
