@@ -1,4 +1,4 @@
-name: Build AutoPickup
+name: Build plugins
 on:
   push:
   workflow_dispatch:
@@ -13,15 +13,17 @@ jobs:
           java-version: 21
       - name: Build
         run: |
-          POM=$(find . -name pom.xml -not -path "*/target/*" | head -n 1)
-          if [ -z "$POM" ]; then
-            echo "KEINE pom.xml im Repository gefunden. Das hier liegt im Repository:"
+          mapfile -t POMS < <(find . -name pom.xml -not -path "*/target/*")
+          if [ ${#POMS[@]} -eq 0 ]; then
+            echo "NO pom.xml found. This is what is in the repository:"
             find . -not -path "./.git/*" -type f
             exit 1
           fi
-          echo "pom.xml gefunden: $POM"
-          mvn -B -f "$POM" package
+          for POM in "${POMS[@]}"; do
+            echo "Building $POM"
+            mvn -B -f "$POM" package
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoPickup
-          path: "**/target/AutoPickup.jar"
+          name: Plugins
+          path: "**/target/*.jar"
